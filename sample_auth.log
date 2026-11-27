@@ -1,0 +1,8 @@
+Nov 26 09:46:34 server sshd[1021]: Failed password for invalid user admin from 192.168.1.34 port 33109 ssh27
+Nov 26 10:15:01 server sshd[1021]: Failed password for invalid user admin from 192.168.1.50 port 51234 ssh27
+Nov 26 10:15:05 server sshd[1021]: Failed password for invalid user root from 192.168.1.50 port 51235 ssh2
+Nov 26 10:16:12 server sshd[1025]: Accepted password for ahmed from 10.0.0.12 port 44120 ssh2
+Nov 26 10:17:00 server sshd[1030]: Failed password for root from 45.33.22.11 port 33100 ssh2
+Nov 26 10:17:02 server sshd[1030]: Failed password for root from 45.33.22.11 port 33101 ssh2
+Nov 26 10:17:04 server sshd[1030]: Failed password for root from 45.33.22.11 port 33102 ssh2
+Nov 26 10:18:20 server sshd[1040]: Failed password for invalid user guest from 192.168.1.50 port 51240 ssh2
