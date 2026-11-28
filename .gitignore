@@ -1,0 +1,10 @@
+#Hiding a secret file (Gemini API key)
+.env
+
+# Hiding cache files automatically created by Python
+__pycache__/
+*.pyc
+
+# Hide the virtual environment (if present)
+venv/
+.venv/
