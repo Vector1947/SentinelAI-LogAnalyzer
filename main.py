@@ -1,24 +1,20 @@
-import re
+from parsers.ssh_parser import parse_ssh_logs
+from analyzers.anomaly_detector import detect_brute_force
+from reporters.console_reporter import print_security_report
 
-# 1. Create an empty dictionary to store each IP address and its number of failures
-failed_ips = {}
+def main():
+    # 1. Configuration
+    log_file_path = "data/sample_auth.log"
+    failed_threshold = 3
 
-# 2. Opening the log file and reading it line by line
-with open("sample_auth.log","r") as file :
-  for line in file :
-    # 3. Check whether the line contains a failed login attempt
-    if "Failed password" in line:
+    # 2. Reading and Extraction Phase (Parsing)
+    failed_attempts = parse_ssh_logs(log_file_path)
 
-      # 4. Searching for an IP address within a line using regular expressions
-      match = re.search(r"\d+\.\d+\.\d+\.\d+", line)
-      # 5. If we find an IP address, we extract it and increment its counter in the dictionary.
-      if match:
-        ip = match.group()
+    # 3. Analysis and Anomaly Detection Phase (Analysis)
+    suspicious_ips = detect_brute_force(failed_attempts, threshold=failed_threshold)
 
-        if ip in failed_ips:
-          failed_ips[ip] += 1 # If it already exists, we increment the count by 1
-        else:
-          failed_ips[ip] = 1 # If it's the first time we see it, we make its number 1
-print("Failed Login Attempts Report :")
-for ip, count in failed_ips.items():
-  print(f"{ip} ---> Number of attempts : {count}")
+    # 4. Report Presentation Phase (Reporting)
+    print_security_report(suspicious_ips, threshold=failed_threshold)
+
+if __name__ == "__main__":
+    main()
