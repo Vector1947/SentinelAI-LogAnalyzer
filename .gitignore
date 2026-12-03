@@ -8,3 +8,8 @@ __pycache__/
 # Hide the virtual environment (if present)
 venv/
 .venv/
+
+# Hiding local database files (containing dynamic operational data)
+*.db
+*.sqlite3
+
